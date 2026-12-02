@@ -174,7 +174,7 @@ widget 运行时把第三方库换成了**同源本地镜像**，并在失败时
 
 地图数据还有一张显式映射表 + `fetchMapDataFromCopies()`，CDN 不可达时改用本地副本。
 
-> **与附录 B 的呼应**：附录 B 说图标是 "Tabler **outline** webfont（5800+，already loaded）"——本地镜像就是这个 3.42.0 版本，所以确实"已经加载"，不需要网络。
+> **与 Imagine 总纲的呼应**：那份文档说图标是 "Tabler **outline** webfont（5800+，already loaded）"——本地镜像就是这个 3.42.0 版本，所以确实"已经加载"，不需要网络。
 
 ---
 
@@ -184,8 +184,8 @@ widget 运行时把第三方库换成了**同源本地镜像**，并在失败时
 
 | 文档 | 长度 | 说明 |
 | :--- | ---: | :--- |
-| `# CDS tokens — vanilla` | 23,443 字符 | 附录 A |
-| `# Imagine — Visual Creation Suite` | 10,702 字符 | 附录 B |
+| `# CDS tokens — vanilla` | 23,443 字符 | 见 [`appendix/README.md`](appendix/README.md) |
+| `# Imagine — Visual Creation Suite` | 10,702 字符 | 见 [`appendix/README.md`](appendix/README.md) |
 | `## Charts (Chart.js)` | 6,115 字符 | `chart` / `data_viz` 模块的图表指南 |
 
 `read_me` 的返回值永远是 **`[Imagine 总纲] + 所选模块的文档**（去重后拼接），所以拉 `mockup` 会一次拿到总纲 + mockup 指南 + CDS 规范。

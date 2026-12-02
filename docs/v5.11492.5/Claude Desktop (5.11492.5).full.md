@@ -4,6 +4,8 @@
 
 > 载体：`app.asar` 88,833,670 B / SHA-256 `2c515441d5d0504a96ac3e49bcc4c1244085c0e76ad23ae58ddd8f736100479e`；`ion-dist.asar` 208,001,845 B / SHA-256 `1d55d633d14aede748af3cb22c244f4ddc2f795d9b1153b175b993ae5d46aa1b`。Electron `45.2.1`。
 
+> 逐字规范正文不在本仓库收录（著作权归 Anthropic）；结构与提取配方见 [appendix/README.md](appendix/README.md)。
+
 ---
 
 ---
@@ -2263,7 +2265,7 @@ domain: 设计系统
 
 前几篇是从**产物**（CSS/JS）反推出来的模型。这一篇不一样：`ion-dist.asar` 里随包分发着一份 **CDS 官方规范文档**，是设计系统团队写给自己、也写给模型看的源文档。它直接给出了层模型、令牌词汇、角色映射与使用规则——**优先级高于任何反推**。
 
-本篇把它完整摘录并标注与前面各篇的差异。**逐字原文见 [`appendix/CDS-tokens-vanilla.md`](appendix/CDS-tokens-vanilla.md)**（23,443 字符 / 288 行，未删节）；同批下发的上层总纲见 [`appendix/Imagine-visual-creation-suite.md`](appendix/Imagine-visual-creation-suite.md)（10,702 字符 / 92 行）。
+本篇把它**按结构归纳**并标注与前面各篇的差异。**逐字正文不在本仓库收录**（著作权归 Anthropic）；章节结构与提取配方见 [`appendix/README.md`](appendix/README.md)（CDS 规范 23,443 字符 / 288 行；Imagine 总纲 10,702 字符 / 92 行）。
 
 ---
 
@@ -2630,7 +2632,7 @@ widget 运行时把第三方库换成了**同源本地镜像**，并在失败时
 
 地图数据还有一张显式映射表 + `fetchMapDataFromCopies()`，CDN 不可达时改用本地副本。
 
-> **与附录 B 的呼应**：附录 B 说图标是 "Tabler **outline** webfont（5800+，already loaded）"——本地镜像就是这个 3.42.0 版本，所以确实"已经加载"，不需要网络。
+> **与 Imagine 总纲的呼应**：那份文档说图标是 "Tabler **outline** webfont（5800+，already loaded）"——本地镜像就是这个 3.42.0 版本，所以确实"已经加载"，不需要网络。
 
 ---
 
@@ -2640,8 +2642,8 @@ widget 运行时把第三方库换成了**同源本地镜像**，并在失败时
 
 | 文档 | 长度 | 说明 |
 | :--- | ---: | :--- |
-| `# CDS tokens — vanilla` | 23,443 字符 | 附录 A |
-| `# Imagine — Visual Creation Suite` | 10,702 字符 | 附录 B |
+| `# CDS tokens — vanilla` | 23,443 字符 | 见 [`appendix/README.md`](appendix/README.md) |
+| `# Imagine — Visual Creation Suite` | 10,702 字符 | 见 [`appendix/README.md`](appendix/README.md) |
 | `## Charts (Chart.js)` | 6,115 字符 | `chart` / `data_viz` 模块的图表指南 |
 
 `read_me` 的返回值永远是 **`[Imagine 总纲] + 所选模块的文档**（去重后拼接），所以拉 `mockup` 会一次拿到总纲 + mockup 指南 + CDS 规范。
@@ -2708,7 +2710,7 @@ domain: 提示词与工具
 
 > **技术领域与英文指代**：系统提示词分段（prompt section）、技能（skill）、技能目录（`{{skillsDir}}`）、可用技能块（`<available_skills>`）、技能调用方式（`<location>` vs `<invoke_with>`）、沙箱外壳（sandboxed Linux shell）、包管理（package management）。
 
-附录 C 是原文，本篇是**结构解剖**：先给出 34 个段落的体量分布，再把 `<skills>`、`<computer_use>`、`<package_management>` 三段拆开，并与包内实际文件对齐。
+系统提示词的**原文不在本仓库收录**（著作权归 Anthropic）；本篇是**结构解剖**：先给出 34 个段落的体量分布，再把 `<skills>`、`<computer_use>`、`<package_management>` 三段拆开，并与包内实际文件对齐。
 
 ---
 
@@ -2815,7 +2817,7 @@ ${…}
 | `xlsx.skill` | 172 KB | 表格 |
 | `pdf.skill` | 25 KB | PDF 生成/填表 |
 | `pdf-reading.skill` | 8 KB | PDF 读取（与上一个分工） |
-| `frontend-design.skill` | 8 KB | **设计品味**（附录 A 引用的 `#D97757` 出处） |
+| `frontend-design.skill` | 8 KB | **设计品味**（CDS 规范文档引用的 `#D97757` 出处） |
 | `draft-design-system.skill` | 53 KB | **设计系统草案**（第六篇 6.1） |
 
 `manifest.json` 的字段决定了它们如何进入 `<available_skills>`：
@@ -2899,11 +2901,11 @@ Package managers run inside the shell sandbox:
 
 | 规范 | 载体 | 触发方式 | 管什么 |
 | :--- | :--- | :--- | :--- |
-| **系统提示词**（附录 C） | 主进程 chunk | 每次请求常驻 | 行为准则、工具用法、产物规则 |
+| **系统提示词** | 主进程 chunk | 每次请求常驻 | 行为准则、工具用法、产物规则 |
 | **技能**（`resources/bundled-skills/*.skill`） | 磁盘文件夹 | 模型 `Read`/`Skill` 按需读 | 某类产物的具体做法（docx/pptx/设计系统…） |
-| **CDS 规范**（附录 A/B） | `read_me` 工具结果 | 画 widget 前拉取 | 视觉令牌与用法 |
+| **CDS 规范** | `read_me` 工具结果 | 画 widget 前拉取 | 视觉令牌与用法 |
 
-> 三者是**分层加载**：常驻的只有系统提示词；技能与 CDS 规范都在需要时才进上下文。这也是为什么附录 A 那 23 KB 可以放心随包分发——不画图就不花 token。
+> 三者是**分层加载**：常驻的只有系统提示词；技能与 CDS 规范都在需要时才进上下文。这也是为什么那份 23 KB 的规范可以放心随包分发——不画图就不花 token。
 
 ---
 
@@ -2911,13 +2913,13 @@ Package managers run inside the shell sandbox:
 
 | ID | 类型 | 位置 | 支撑结论 |
 | :--- | :--- | :--- | :--- |
-| E13-1 | 观测 | `appendix/desktop-3p-base-prompt.md` 段落切分 | 34 段、443 行与体量分布 |
+| E13-1 | 观测 | `DESKTOP_3P_BASE_PROMPT` 模板字面量（`.vite/build/index.chunk-*.js`）的段落切分 | 34 段、443 行与体量分布 |
 | E13-2 | 观测 | 同上 `<skills>`（276–294 行） | 技能是文件夹、先读 SKILL.md、三个示例 |
 | E13-3 | 观测 | `app.asar:.vite/build/index.chunk-Cn8V_d1p.js` `generateSkillsSystemPrompt` | `<skills_instructions>` 模板、两种调用方式、六条过滤 |
 | E13-4 | 观测 | 同上 `be()` 过滤 | `needsDesignSystems` 硬开关 |
 | E13-5 | 观测 | `app.asar:resources/bundled-skills/{manifest.json,*.skill}` | 7 个随包技能与 tier |
-| E13-6 | 观测 | 附录 C `<high_level_computer_use_explanation>` | Read/Write/Edit + Bash(Ubuntu 22)、`{{cwd}}` / `{{workspaceFolder}}` |
-| E13-7 | 观测 | 附录 C `<package_management>` | npm / pip `--break-system-packages` / venv |
+| E13-6 | 观测 | 同上 `<high_level_computer_use_explanation>` | Read/Write/Edit + Bash(Ubuntu 22)、`{{cwd}}` / `{{workspaceFolder}}` |
+| E13-7 | 观测 | 同上 `<package_management>` | npm / pip `--break-system-packages` / venv |
 | E13-8 | 观测 | `app.asar:.vite/build/index.chunk-60gIKsy6.js` `save_skill` | 技能自建与覆盖语义 |
 
 <p align="center"><a href="12-本地MCP工具链.md">← 第十二篇</a> · <a href="README.md">📚 本卷索引</a></p>
@@ -3113,7 +3115,7 @@ PGPASSWORD · SSHPASS
 
 | ID | 类型 | 位置 | 支撑结论 |
 | :--- | :--- | :--- | :--- |
-| E14-1 | 观测 | `appendix/desktop-3p-base-prompt.md` 105–146 行 | 提问/待办/验证三段原文 |
+| E14-1 | 观测 | `DESKTOP_3P_BASE_PROMPT`（`.vite/build/index.chunk-*.js`）105–146 行 | 提问/待办/验证三段原文 |
 | E14-2 | 观测 | 同上 147–151 行 | 引用要求 |
 | E14-3 | 观测 | 同上 170–186 行 | 网页内容四条禁止 |
 | E14-4 | 观测 | `app.asar:.vite/build/index.pre.js`（`TS` Set，28 个） | 桌面端 agent 工具名表 |

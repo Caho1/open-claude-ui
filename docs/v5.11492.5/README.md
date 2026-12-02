@@ -217,10 +217,8 @@
 * [21.7 证据索引（本篇）](21-扫光与促销门控.md#217-证据索引本篇)
 
 ### 📎 附录
-* **[附录 A：随包 CDS 规范原文（逐字提取）](appendix/CDS-tokens-vanilla.md)**：23,443 字符 / 288 行，从 `cde7c3a92-xkWT1TxN.js` 的字符串常量 `u` 解码，未删节；含六条规则、四条原则、六层模型、角色五件套、背景 vs 填充、CDS 文案规范。
-* **[附录 C：随包桌面 Agent 系统提示词原文（逐字提取）](appendix/desktop-3p-base-prompt.md)**：`DESKTOP_3P_BASE_PROMPT`，38,695 字符 / 443 行 / 34 个顶层标签；含 `tone_and_formatting`、`citation_requirements`、`computer_use`、`artifacts`（允许的前端库清单）、`skills`、`env`。
+* **[附录索引：随包规范文档（结构与提取配方）](appendix/README.md)**：三份随包规范（CDS 规范 / Imagine 创作规范 / 桌面 Agent 系统提示词）的**章节结构、体量与提取配方**。**逐字正文不收录**（著作权归 Anthropic，本仓库为 MIT 许可）。
 * **[附录 D：widget 运行时模块索引（41 个）](appendix/widget-runtime-modules.md)**：解码后 9,155 行 / 302 KB 的 `src/scripts/*` 模块边界与首行索引；完整源码按配方抽取到仓库外。
-* **[附录 B：随包 Imagine 视觉创作规范原文（逐字提取）](appendix/Imagine-visual-creation-suite.md)**：10,702 字符 / 92 行，同一模块的字符串常量 `f`；含 `read_me` 模块注册表、复杂度预算、流式渲染规则、Tabler 图标约定、`sendPrompt()` 语义。
 
 ---
 
@@ -244,11 +242,11 @@
 | 1 | `AskUserQuestion` 的完整 schema（`options` 结构、`header` 上限） | `~/Library/Application Support/Claude/claude-code-vm/2.1.165/claude`（ELF，未 strip） | 目前只确认 `{questions:[{question,header,options?,multiSelect?}]}`；补出 options 与长度限制即可写进第十四篇 |
 | 2 | 33 个钩子事件里 CLI **实际发出**哪几个 | 同上 ELF：搜 `PreToolUse` 等事件名的**派发点**（不是白名单） | 得到"声明 33 / 实现 N"的对照表，补进第十五篇 15.6 |
 | 3 | `q8o()` 依赖的来源分类器 `W8o()` 值域 | `app.asar:.vite/build/index.chunk-xV3fJhc7.js` | 目前只见 `content` / `page` / `shell`；补全后能说明"哪些来源算可信" |
-| 4 | 桌面端系统提示词的**跨版本差异** | 旧版 `app.asar`（本机只有 5.11492.5） | 拿到旧包即可 diff 附录 C；CLI 侧则用 `claude-code/2.1.325` vs `2.1.326` |
+| 4 | 桌面端系统提示词的**跨版本差异** | 旧版 `app.asar`（本机只有 5.11492.5） | 拿到旧包即可 diff 系统提示词的段结构与体量；CLI 侧则用 `claude-code/2.1.325` vs `2.1.326` |
 | 5 | `visualize` / `read_me` 的**引入版本** | 旧版 `ion-dist.asar` 的 `assets/v1` | 查 `cde7c3a92-*` 是否存在；三种命中组合即可定代 |
 | 6 | 侧边浏览器在 5.x 的**状态机复检** | `ion-dist.asar` + `docs/v4.16336.0/` §5.1–5.11 | 第八篇只确认机制在位，未逐条验证选择器与状态迁移 |
 | 7 | `--inspect` 被 fuse 关闭后的**活体观测通道** | `js_electron_pages_list` / `js_runtime_watch`（Craft Anything） | 找到可用通道才能验证动效与滚动钉住的运行时行为 |
-| 8 | 附录 A 的 "36-stop grid" vs 实测 **35 档** | `MainWindowPage-lhEHjHfd.css@147224` 计数 | 确认是文档口径还是少一档；目前按观测记录并标为冲突 |
+| 8 | CDS 规范文档的 "36-stop grid" vs 实测 **35 档** | `MainWindowPage-lhEHjHfd.css@147224` 计数 | 确认是文档口径还是少一档；目前按观测记录并标为冲突 |
 | 9 | 18 处**运行时计算的 `webPreferences`** | `.vite/build/index.chunk-*.js` 的窗口工厂 | 聚合姿态已知安全（全包 0 处 `nodeIntegration:true` / `sandbox:false`），逐窗口值仍未知 |
 | 10 | 1803 个**运行时拼装**的 IPC 通道名 | `.vite/build`（拼接点）+ 已知 19 个接口 | 只有 11 条是完整字面量，其余靠前缀拼接 |
 
