@@ -1657,3 +1657,35 @@
   --cds-shimmer-text-keyframes: cds-shimmer-text-band;
   --cds-shimmer-text-keyframes-rtl: cds-shimmer-text-band-rtl;
 }
+
+/* V18 涂料模型（18.19841.1 实测）
+   从"纯色令牌"转向"带位置的涂料段"：
+   - --cds-*-mix 的值是 `颜色 位置%`，可直接作为渐变色标拼接
+   - --cds-ground-* 描述"地面 / 涂料 / 分割线"三层
+   证据：ion-dist.asar:assets/v1/c6a992d55-zG31He7P.css */
+:root {
+  /* 水洗墨基色：卡片上那层极淡的墨 */
+  --cds-wash-ink: var(--cds-neutral-900);
+
+  /* 涂料段（颜色 + 位置） */
+  --cds-alpha-2--mix: var(--cds-neutral-900) 10%;
+  --cds-bg-neutral--mix: var(--cds-neutral-900) 5%;
+  --cds-fill-card--mix: var(--cds-wash-ink) 3%;
+
+  /* 地面 / 涂料 / 分割线 */
+  --cds-ground: initial;
+  --cds-ground-fill: transparent 0%;
+  --cds-ground-fill-keeps-line: initial;
+  --cds-ground-keeps-line: initial;
+  --cds-ground-line: initial;
+  --cds-ground-line-kept: var(--cds-ground-fill-keeps-line) var(--cds-ground-line, var(--cds-page-bg));
+  --cds-ground-next: initial;
+}
+
+/* 用 bg-surface-N 的元素同时声明自己的"地面" */
+:where(.bg-surface-0) { --cds-ground: var(--cds-surface-0); --cds-ground-line: var(--cds-surface-0); }
+:where(.bg-surface-1) { --cds-ground: var(--cds-surface-1); --cds-ground-line: var(--cds-surface-1); }
+
+/* 涂料工具类 */
+.ground-fill-neutral { --cds-ground-fill: var(--cds-bg-neutral--mix); --cds-ground-fill-keeps-line: var(--cds-ground-keeps-line); }
+.ground-fill-none    { --cds-ground-fill: transparent 0%;               --cds-ground-fill-keeps-line: var(--cds-ground-keeps-line); }
