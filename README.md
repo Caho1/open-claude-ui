@@ -418,6 +418,8 @@ open docs/claude-components-storybook.html
 
 ## 🐧 支持与关注 (Support & Follow)
 
+[企鹅AI指南](https://qieai.net/about)（GitHub [Caho1](https://github.com/Caho1)）发起并维护了 Open Claude UI。
+
 如果 **open-claude-ui** 对你有帮助，欢迎点个 ⭐ [Star](https://github.com/Caho1/open-claude-ui) 支持一下，也欢迎来聊聊 CDS 设计令牌、Claude 交互物理与 AI Agent 前端工程。
 
 | 平台 | 账号 | 入口 |

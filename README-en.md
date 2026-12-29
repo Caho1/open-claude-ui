@@ -392,6 +392,8 @@ Distributed under the [MIT License](LICENSE). All decompiled research findings a
 
 ## 🐧 Support & Follow
 
+[企鹅AI指南](https://qieai.net/about) ([Caho1 on GitHub](https://github.com/Caho1)) created and maintains Open Claude UI.
+
 If **open-claude-ui** helped you, please ⭐ [Star the repo](https://github.com/Caho1/open-claude-ui). Feedback and discussions on CDS design tokens, Claude interaction physics and AI-agent frontend engineering are always welcome.
 
 | Platform | Account | Link |
