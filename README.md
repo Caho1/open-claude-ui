@@ -39,7 +39,7 @@
 
 `open-claude-ui` 是基于对现代桌面端 AI 客户端进行深度拆解与逆向分析构建的高保真开源 UI 组件库与动效引擎。
 
-> 🧭 **取证基线**：当前版本卷为 [docs/v18.19841.1](docs/v18.19841.1/README.md)（`@ant/desktop 18.19841.1`，Electron `45.4.1`，`versionBase.commit e3998853…`）；[docs/v5.11492.5](docs/v5.11492.5/README.md)（`@ant/desktop 5.11492.5`，Electron `45.2.1`，经 `Info.plist` / `app.asar/package.json` / 构建戳 `commitHash 1403e2cf…` 三路核实）；[docs/v4.16336.0](docs/v4.16336.0/README.md)（侧边浏览器全量）与 [docs/v4.29.0-4.4212.0](docs/v4.29.0-4.4212.0/README.md)（主取证 3.6556.2）为历史基线。全部经 **REA** 静态提取 + **Main Process Debugger** / 9229 Node inspector 只读活体实测双通道验证。
+> 🧭 **取证基线**：当前版本卷为 [docs/v20.10192.0](docs/v20.10192.0/README.md)（`@ant/desktop 20.10192.0`，Electron `45.8.2`，构建戳 `commitHash 35bae62d…`；`versionBase` 仍为 v18 的 `e3998853…`，见卷内 1.1）；[docs/v18.19841.1](docs/v18.19841.1/README.md)（`@ant/desktop 18.19841.1`，Electron `45.4.1`，`versionBase.commit e3998853…`）、[docs/v5.11492.5](docs/v5.11492.5/README.md)（`@ant/desktop 5.11492.5`，Electron `45.2.1`，经 `Info.plist` / `app.asar/package.json` / 构建戳 `commitHash 1403e2cf…` 三路核实）；[docs/v4.16336.0](docs/v4.16336.0/README.md)（侧边浏览器全量）与 [docs/v4.29.0-4.4212.0](docs/v4.29.0-4.4212.0/README.md)（主取证 3.6556.2）为历史基线。全部经 **REA** 静态提取 + **Main Process Debugger** / 9229 Node inspector 只读活体实测双通道验证。
 >
 > 📁 **文档版本命名规范**：逆向分析手册的目录名从本版起**直接对齐 Claude Desktop 的版本号**（如 `docs/v4.29.0-4.4212.0/`）；后续 Claude 更新后，新取证报告将以对应版本号新建目录。目录名可写单个版本（如 `docs/v5.0.0/`）或覆盖区间（如 `docs/v4.29.0-4.4212.0/`，表示该报告在首个版本取证、后续版本增量复核）。早期的 `docs/v1/`、`docs/v2/` 保持原名不变，作为历史快照保留（v2 取值已被取代，以 `docs/v4.29.0-4.4212.0/` 为准）。
 
@@ -140,7 +140,12 @@ graph TD
 ### 🚀 第二版：Claude Desktop 2.0 (v2.37337.1) 全量版本更新深度逆向分析
 * **[v2/README.md 综述、新增特性、架构重构、底座解密与参考实现](docs/v2/README.md)**：全量划分为 6 大独立章节，深度解析 2.0 桌面端架构大跃迁。**（历史快照：取值以 docs/v5.11492.5 卷为准）**
 
-### 🧬 Claude Desktop 18.19841.1 增量分析（当前版本卷）
+### 🧬 Claude Desktop 20.10192.0 全量分析（当前版本卷）
+* **[v20.10192.0/README.md 全量技术文档库](docs/v20.10192.0/README.md)**：**全量卷，18 篇（6 篇增量 + 12 篇对 v5 主题的全量复核）+ 合并版**。增量部分：`app.asar` +47% / `ion-dist.asar` −16.5%、主窗口 868→915 与 ion 1,002→969 的双向令牌变化、随包 8 个 woff2 字体、frame 契约 147 版 `0.2.114` / 能力 34（`server` `ui` `trace` `midi` `session` `push` `scratch`）/ 随包模块 27 / 内核 4、`visualize` 自研 `createPageMcpServer`、CDS 规范文档 22,328 字符（35 档疑问关闭）、提示词拆成 **94 段 / 560,205 字符 / 17 模型族**段落库。全量复核部分：窗口 34→**52 逻辑站**、IPC 19 接口/102 通道→**130 接口/2210 通道**、权限处理器 9→**18 对**、MCP App 改 Hosted Frames、fuse 7 收紧、令牌逐名 diff、v5 第 16–21 篇 UI 模式逐条复验、预览/模拟器/托管换代、技能与官方规范、**Node 实跑提示词**（模板导出 23,370 字符，实测提示词 50,479–131,343 字符）、旧未解项 8 条关闭。
+  - 版本实测依据：`Info.plist` / `app.asar/package.json` 均为 `20.10192.0`；`.vite/build/build-stamp.json` 为 `2026-12-29T06:59:47Z`（运行期消费）；`versionBase` 停在 v18（零引用）
+  - 十八篇：版本边界与构建指纹 / 令牌关键帧与字体 / frame 契约与能力扩容 / 本地工具链与 visualize 服务器 / 系统提示词的分段重构 / 差异总表 / 窗口 IPC 与上下文桥 / 权限会话与安全 / 令牌组件与动效全量复核 / UI/UX 模式复核 / frame 运行时与内核 / 契约变更语义 / Artifact 类型外壳与启动占位 / 预览面板模拟器与托管 / 技能设计系统与官方规范 / 系统提示词实测拼装 / 旧未解项核查与构建指纹 / 全量复核总表
+
+### 🧬 Claude Desktop 18.19841.1 增量分析（历史基线）
 * **[v18.19841.1/README.md 增量技术文档库](docs/v18.19841.1/README.md)**：**增量卷，6 篇**。只记录与 5.11492.5 的差异：`versionBase` 构建指纹、令牌 934→868 / 1080→1002 的收缩与新增 `--cds-*-mix` / `--cds-ground-*` 涂料模型、frame 契约 132 版 `0.2.99` 与新增 `call` 能力、CDS 规范文档 23,443→26,372 字符、`{{promptCacheBoundary}}` 插槽。
   - 版本实测依据：`Info.plist` / `app.asar/package.json`（含 `versionBase`）均为 `18.19841.1`
   - 六篇：版本边界与构建指纹 / 令牌收缩与涂料模型 / frame 契约与 call 能力 / 本地工具链演进 / 系统提示词 / 差异总表
@@ -179,7 +184,8 @@ graph TD
 
 | 卷 | 版本 | 状态 |
 | :--- | :--- | :--- |
-| `docs/v18.19841.1/` | `18.19841.1` | **当前** |
+| `docs/v20.10192.0/` | `20.10192.0` | **当前（全量卷）** |
+| `docs/v18.19841.1/` | `18.19841.1` | 历史基线 |
 | `docs/v5.11492.5/` | `5.11492.5` | 历史基线 |
 | `docs/v4.16336.0/` | `4.16336.0` | 历史基线 |
 | `docs/v4.29.0-4.4212.0/` | `4.29.0 → 4.4212.0` | 历史基线 |
@@ -275,7 +281,8 @@ open-claude-ui/
 │   ├── v4.29.0-4.4212.0/             # 3.6556.2 → 4.4212.0 历史基线：7 章 + 合并版
 │   ├── v4.16336.0/                   # 历史基线：侧边浏览器 8 篇 + README 索引 + .full.md
 │   ├── v5.11492.5/                   # 历史基线：21 篇按功能点 + README 索引 + .full.md
-│   ├── v18.19841.1/                  # 当前版本卷：6 篇增量 + README 索引 + .full.md
+│   ├── v18.19841.1/                  # 历史基线：6 篇增量 + README 索引 + .full.md
+│   ├── v20.10192.0/                  # 当前版本卷：18 篇（6 增量 + 12 全量复核）+ README 索引 + .full.md
 │   └── claude-components-storybook.html # 离线可视化故事书（双击即可体验）
 ├── scripts/
 │   └── check-tokens.mjs               # 设计令牌 / keyframe 消费门禁

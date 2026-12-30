@@ -362,7 +362,8 @@ When adding a volume, update **all four** entry points and mark the previous vol
 
 | Volume | Version | Status |
 | :--- | :--- | :--- |
-| `docs/v18.19841.1/` | `@ant/desktop 18.19841.1` | **current** (verified by `Info.plist`, `app.asar/package.json` including `versionBase.commit e39988533c…`; Electron `45.4.1` / Chromium `156.0.8078.100`) |
+| `docs/v20.10192.0/` | `@ant/desktop 20.10192.0` | **current** (18-chapter full volume: 6 delta + 12 full re-verification chapters; verified by `Info.plist`, `app.asar/package.json`; `build-stamp.json` `commitHash 35bae62d…` consumed at runtime; `versionBase` unchanged from v18 and unreferenced, flagged in chapter 1.1 / 17.11; Electron `45.8.2` / Chromium `156.0.8078.159`) |
+| `docs/v18.19841.1/` | `@ant/desktop 18.19841.1` | historical baseline (6-chapter delta volume; `versionBase.commit e39988533c…`; Electron `45.4.1` / Chromium `156.0.8078.100`) |
 | `docs/v5.11492.5/` | `@ant/desktop 5.11492.5` | historical baseline (21-chapter full volume; its carrier bytes are gone — the app was upgraded in place) |
 | `docs/v4.16336.0/` | `@ant/desktop 4.16336.0` | historical baseline (side-browser manual) |
 | `docs/v4.29.0-4.4212.0/` | `4.29.0` → `4.4212.0` | historical baseline |
