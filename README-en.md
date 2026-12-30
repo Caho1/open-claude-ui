@@ -140,8 +140,8 @@ It documents exact decompilation evidence locations alongside Anthropic's archit
 ### 🚀 Claude Desktop 2.0 (v2.37337.1) Comprehensive Reverse Engineering Analysis
 * **[1~6 Overview, Additions, Refactorings, Baseline Secrets, Reference Implementations & Summary](docs/v2/README.md)**: Standalone decompilation report for Claude Desktop 2.0. **(Historical snapshot — defer to docs/v4.16336.0 for values)**
 
-### 🧬 Claude Desktop 20.10192.0 Delta Analysis (current volume)
-* **[v20.10192.0/README.md — six delta chapters + merged edition](docs/v20.10192.0/README.md)**: only what changed since 18.19841.1 — `app.asar` +47% vs `ion-dist.asar` −16.5%, main-window tokens 868→915 against ion tokens 1,002→969, the `--mix` / ground paint model kept with `.ground-fill-*` reworked by surface (7→9), **8 bundled woff2 fonts**, frame contracts at 147 / `0.2.114` with 34 capabilities (new `server` `ui` `trace` `midi` `session` `push` `scratch`), 27 shipped modules, 4 kernels, a self-built `createPageMcpServer` replacing `InMemoryTransport`, the CDS spec shrinking to 22,328 chars (closing the 35-stop question), and the system prompt split into a **94-section / 560,205-char / 17-model-family** library.
+### 🧬 Claude Desktop 20.10192.0 Full Analysis (current volume)
+* **[v20.10192.0/README.md — full volume, 18 chapters (6 delta + 12 full re-verification) + merged edition](docs/v20.10192.0/README.md)**: delta chapters cover `app.asar` +47% vs `ion-dist.asar` −16.5%, main-window tokens 868→915 against ion 1,002→969, **8 bundled woff2 fonts**, frame contracts at 147 / `0.2.114` with 34 capabilities (`server` `ui` `trace` `midi` `session` `push` `scratch`), 27 shipped modules, 4 kernels, the self-built `createPageMcpServer` replacing `InMemoryTransport`, the CDS spec shrinking to 22,328 chars (closing the 35-stop question), and the prompt split into a 94-section / 560,205-char / 17-model-family library. The twelve re-verification chapters re-measure v5's 21 topics: window/view sites 34→**52**, IPC 19 interfaces / 102 channels → **130 interfaces / 2,210 channels**, permission handlers 9→**18 pairs**, MCP apps moved to Hosted Frames, fuse 7 tightened, a token-by-token diff against `cds-theme.css`, chapter-by-chapter re-checks of v5's parts 16–21, preview/simulator/managed-config changes, skills and official specs, a real Node evaluation of the prompt (exported template 23,370 chars; assembled prompts 50,479–131,343 chars), and 8 of the old open questions closed.
 
 ### 🧬 Claude Desktop 18.19841.1 Delta Analysis (historical baseline)
 * **[v18.19841.1/README.md — six delta chapters + merged edition](docs/v18.19841.1/README.md)**: only what changed since 5.11492.5 — the `versionBase` fingerprint, the token contraction (934→868, 1080→1002) plus the new `--cds-*-mix` / `--cds-ground-*` paint model, frame contracts at 132 / `0.2.99` with the new `call` capability, the CDS spec growing to 26,372 chars, and the `{{promptCacheBoundary}}` slot.
@@ -252,7 +252,7 @@ open-claude-ui/
 │   ├── v4.16336.0/                   # Historical baseline: side-browser, 8 feature-oriented parts + README + .full.md
 │   ├── v5.11492.5/                   # Historical baseline: 21 parts + README + .full.md
 │   ├── v18.19841.1/                  # Historical baseline: 6 delta chapters
-│   ├── v20.10192.0/                  # Current volume: 6 delta chapters
+│   ├── v20.10192.0/                  # Current volume: 18 chapters (6 delta + 12 full re-verification)
 │   └── claude-components-storybook.html # Interactive offline visual storybook
 ├── scripts/
 │   └── check-tokens.mjs               # Design token / keyframe consumption gate
